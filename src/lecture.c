@@ -1,5 +1,4 @@
-#include <stdio.h>
-#define TAILLE_MAX 10
+#include "lecture.h"
 
 /*
  * Rôle : mettre à jour les compteurs de ligne et de colonne.

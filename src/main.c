@@ -1,10 +1,5 @@
 #include <stdio.h>
-
-#define TAILLE_MAX 10
-
-/* Déclarations des fonctions définies dans lecture.c */
-void sauter_espaces(FILE *f, int *ligne, int *colonne);
-int lire_mot(FILE *f, char mot[], int *ligne, int *colonne);
+#include "lecture.h"
 
 int main(int argc, char *argv[])
 {
