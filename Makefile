@@ -1,19 +1,18 @@
 CC     = gcc
 CFLAGS = -Wall -Wextra -std=c99 -Iinclude
 
-# Link: .o files -> final program
-compilo: src/main.o src/lecture.o
-	$(CC) src/main.o src/lecture.o -o compilo
+SRC = $(wildcard src/*.c)
+OBJ = $(SRC:.c=.o)
 
-# Compile: main.c -> main.o
-src/main.o: src/main.c include/lecture.h
-	$(CC) $(CFLAGS) -c src/main.c -o src/main.o
+# Link: all .o files -> final program
+compilo: $(OBJ)
+	$(CC) $(OBJ) -o compilo
 
-# Compile: lecture.c -> lecture.o
-src/lecture.o: src/lecture.c include/lecture.h
-	$(CC) $(CFLAGS) -c src/lecture.c -o src/lecture.o
+# Compile: any src/x.c -> src/x.o (also rebuilt if a header changes)
+src/%.o: src/%.c $(wildcard include/*.h)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-# Delete generated files
+# Delete generated files (Windows)
 clean:
 	-del /Q /F src\*.o compilo.exe
 
