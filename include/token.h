@@ -1,0 +1,11 @@
+#ifndef TOKEN_H
+#define TOKEN_H
+
+typedef enum {
+    T_DEBUT, T_FIN, T_DECLARATION, T_VARIABLE, T_SI, T_ALORS,
+    T_SINON, T_FINSI, T_LIRE, T_ECRIRE, T_TYPE, T_IDENT,
+    T_NOMBRE, T_CHAINE, T_OPREL, T_PAR_OUV, T_PAR_FER,
+    T_DEUX_POINTS, T_PT_VIRGULE, T_ERREUR, T_EOF
+} TypeToken;
+
+#endif

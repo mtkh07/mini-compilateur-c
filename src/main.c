@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "lecture.h"
+#include "lexer.h"
 
 int main(int argc, char *argv[])
 {
@@ -53,6 +54,12 @@ int main(int argc, char *argv[])
 
     if (f != stdin)
         fclose(f);
+    
+    printf("Test 1 : %d\n", recherche_dicho("Alors"));
+    printf("Test 2 : %d\n", recherche_dicho("ALORS"));
+    printf("Test 3 : %d\n", recherche_dicho("variable"));
+    printf("Test 4 : %d\n", recherche_dicho("Bonjour"));
+    printf("Test 5 : %d\n", recherche_dicho("Lire"));
 
     return 0;
 }
