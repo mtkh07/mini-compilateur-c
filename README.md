@@ -54,21 +54,32 @@ mini-compilateur-c/
 
 ## Compilation
 
-La compilation doit respecter la norme C99 et ne produire aucun avertissement.
+Le projet se compile avec le Makefile (norme C99, aucun avertissement) :
 
-```bash
-gcc -Wall -Wextra -std=c99 -o compilo src/*.c
+```
+make
+```
+
+Le Makefile compile chaque fichier de `src/` puis produit l'exécutable `compilo`.
+Pour supprimer les fichiers générés :
+
+```
+make clean
 ```
 
 ## Exécution
 
-Le programme sera exécuté avec un fichier source passé en argument :
-
-```bash
-./compilo tests/prog.algo
+```
+./compilo <fichier_source>
 ```
 
-Il devra également pouvoir lire l'entrée standard lorsque aucun fichier n'est fourni.
+Exemple avec un programme de test :
+
+```
+./compilo tests/<nom_du_test>.algo
+```
+
+Sans argument, le programme lit l'entrée standard.
 
 ## Tests
 
