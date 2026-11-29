@@ -1,0 +1,7 @@
+# Generated files
+*.exe
+*.o
+compilo
+
+# Editor settings
+.vscode/
