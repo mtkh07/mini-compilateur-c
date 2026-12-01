@@ -52,3 +52,17 @@ int recherche_dicho(const char mot[]){
     }
     return 0;
 }
+/*
+ * Rôle : vérifier si un mot est un identificateur valide.
+ * Paramètre : mot, la chaîne de caractères à vérifier.
+ * Retour : 1 si le mot est un identificateur valide, 0 sinon.
+ */
+
+int est_identificateur(const char mot[]){
+    if(strlen(mot)==1 && isalpha((unsigned char)mot[0])){
+        return 1;
+    }else
+    {
+        return 0;
+    }
+}
