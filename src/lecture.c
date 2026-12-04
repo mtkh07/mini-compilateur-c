@@ -45,12 +45,13 @@ void sauter_espaces(FILE *f, int *ligne, int *colonne)
 /*
  * Rôle : lire un mot ou un séparateur dans le fichier.
  * Paramètres : le fichier, le tableau du mot et les compteurs.
- * Retour : longueur du mot, ou -1 si la fin du fichier est atteinte.
+ * Retour : longueur du mot, -1 si fin du fichier, -2 si le mot dépasse 10 caractères.
  */
 int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
 {
     int c;
-    int i = 0 , depassement=0;
+    int suivant;
+    int i = 0, depassement = 0;
 
     while ((c = fgetc(f)) != EOF)
     {
@@ -62,6 +63,7 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
             if (i > 0)
                 break;
         }
+
         /* Un séparateur constitue un mot à lui seul. */
         else if (c == '(' || c == ')' || c == ':' || c == ';')
         {
@@ -73,21 +75,58 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
 
             mot[i] = (char)c;
             i++;
+
             avancer_position(c, ligne, colonne);
             break;
         }
+
+        /* Reconnaître les opérateurs relationnels. */
+        else if (c == '<' || c == '>' || c == '=')
+        {
+            /* Si le mot contient déjà des caractères, on termine ce mot. */
+            if (i > 0)
+            {
+                ungetc(c, f);  // Remet l'opérateur dans le fichier pour la prochaine lecture.
+                break;         // Termine la lecture du mot actuel.
+            }
+
+            /* Commence un nouveau mot avec le premier caractère de l'opérateur. */
+            mot[i++] = (char)c;
+            avancer_position(c, ligne, colonne);
+
+            /* Les opérateurs < et > peuvent avoir un deuxième caractère. */
+            if (c == '<' || c == '>')
+            {
+                suivant = fgetc(f);  // Lit le caractère qui vient juste après.
+
+                /* Vérifie si les deux caractères forment un opérateur connu. */
+                if ((c == '<' && (suivant == '=' || suivant == '>')) ||
+                    (c == '>' && suivant == '='))
+                {
+                    mot[i++] = (char)suivant;  // Ajoute le deuxième caractère.
+                    avancer_position(suivant, ligne, colonne);
+                }
+                else if (suivant != EOF)
+                {
+                    ungetc(suivant, f);  // Le caractère ne fait pas partie de l'opérateur : on le remet.
+                }
+            }
+
+            break;  // L'opérateur est terminé : on arrête la lecture.
+        }
+
         else
         {
             /* On conserve au maximum 10 caractères. */
-            if (i < TAILLE_MAX)
+            if (i < TAILLE_MAX+1)
             {
                 mot[i] = (char)c;
                 i++;
-            }else
+            }
+            else
             {
                 depassement = 1;
             }
-            
 
             avancer_position(c, ligne, colonne);
         }
@@ -99,12 +138,9 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
     {
         return -2;
     }
-    
 
     if (i == 0)
         return -1;
 
     return i;
 }
-
-

@@ -14,4 +14,23 @@ int recherche_dicho(const char mot[]);
  */
 int est_identificateur(const char mot[]);
 
+/*
+ * Rôle : vérifier si un mot est un nombre valide.
+ * Paramètre : mot, la chaîne de caractères à vérifier.
+ * Retour : 1 si le mot est un nombre valide, 0 sinon.
+ */
+
+int  est_nombre(const char mot []);
+/* Vérifie si un mot est un opérateur relationnel.
+   Paramètre : mot, la chaîne de caractères à vérifier.
+   Retour : 1 si c'est un opérateur valide, 0 sinon. */
+int est_operateur(const char mot[]);
+
+/*
+ * Rôle : déterminer la catégorie lexicale d'un mot.
+ * Paramètre : mot, la chaîne de caractères à analyser.
+ * Retour : le type du token correspondant, ou T_ERREUR
+ *          si le mot n'appartient à aucune catégorie.
+ */
+TypeToken Analyser_lex(const char mot[]);
 #endif

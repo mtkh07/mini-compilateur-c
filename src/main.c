@@ -5,12 +5,13 @@
 int main(int argc, char *argv[])
 {
     FILE *f;
-    char mot[TAILLE_MAX + 1];
+    char mot[TAILLE_MAX + 2];
     int longueur;
     int num_ligne = 1;
     int num_colonne = 1;
     int ligne_debut;
     int colonne_debut;
+    TypeToken type;
 
     /* Ouvrir le fichier ou utiliser l'entrée standard. */
     if (argc > 1)
@@ -45,15 +46,19 @@ int main(int argc, char *argv[])
                 printf("Erreur : mot trop long, ligne %d, colonne %d\n",ligne_debut, colonne_debut);
                 continue;
         }
-        
+        type = Analyser_lex(mot);
 
-
-        printf("L%d C%d : %s\n",
-               ligne_debut, colonne_debut, mot);
+        if (type == T_ERREUR)
+        {
+            printf("Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide\n",
+                   ligne_debut, colonne_debut, mot);
+        }else
+        {
+             printf("L%d C%d : %s\n",ligne_debut, colonne_debut, mot);
+        }
     }
 
     if (f != stdin)
         fclose(f);
-
     return 0;
 }
