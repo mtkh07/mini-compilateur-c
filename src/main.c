@@ -1,7 +1,16 @@
 #include <stdio.h>
 #include "lecture.h"
 #include "lexer.h"
+#include "liste.h"  
 
+/*
+ * Rôle : lire le fichier source, analyser lexicalement chaque mot,
+ *        stocker les tokens dans une liste, puis afficher cette liste.
+ * Paramètres :
+ *   argc : nombre d'arguments de la ligne de commande.
+ *   argv : tableau contenant les arguments.
+ * Retour : 0 si le programme se termine correctement, 1 en cas d'erreur.
+ */
 int main(int argc, char *argv[])
 {
     FILE *f;
@@ -12,6 +21,7 @@ int main(int argc, char *argv[])
     int ligne_debut;
     int colonne_debut;
     TypeToken type;
+    ListeTokens L;  /* AJOUT : déclaration de la liste */
 
     /* Ouvrir le fichier ou utiliser l'entrée standard. */
     if (argc > 1)
@@ -29,6 +39,8 @@ int main(int argc, char *argv[])
         f = stdin;
     }
 
+    initialiser_liste(&L);  /* AJOUT : initialiser la liste vide */
+
     /* Lire les mots jusqu'à la fin du fichier. */
     while (1)
     {
@@ -39,26 +51,43 @@ int main(int argc, char *argv[])
 
         longueur = lire_mot(f, mot, &num_ligne, &num_colonne);
 
-        if (longueur == -1){
-            break;
-        }else if (longueur == -2)
+        if (longueur == -1)
         {
-                printf("Erreur : mot trop long, ligne %d, colonne %d\n",ligne_debut, colonne_debut);
-                continue;
+            break;
         }
+        else if (longueur == -2)
+        {
+            printf("Erreur : mot trop long, ligne %d, colonne %d\n",
+                   ligne_debut, colonne_debut);
+            continue;
+        }
+
         type = Analyser_lex(mot);
 
         if (type == T_ERREUR)
         {
             printf("Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide\n",
                    ligne_debut, colonne_debut, mot);
-        }else
+        }
+        else
         {
-             printf("L%d C%d : %s\n",ligne_debut, colonne_debut, mot);
+            /* AJOUT : stocker le token dans la liste au lieu de l'afficher immédiatement. */
+            inserer_fin(&L, type, mot, ligne_debut, colonne_debut);
         }
     }
 
+    /* AJOUT : afficher tous les tokens après la lecture complète du fichier. */
+    printf("\nListe des tokens :\n");
+    afficher_liste(&L);
+
+    /* AJOUT : libérer la mémoire occupée par la liste. */
+    liberer_liste(&L);
+
     if (f != stdin)
+    {
         fclose(f);
+    }
+
     return 0;
 }
+

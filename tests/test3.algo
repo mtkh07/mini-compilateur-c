@@ -1,0 +1,25 @@
+
+Debut
+Declaration
+Variable a : entier ;
+Variable b : reel ;
+Variable c : caractere ;
+Si ( a <= 10 ) Alors
+Lire ( a ) ;
+Ecrire ( "OK" ) ;
+Sinon
+Ecrire ( b ) ;
+Finsi
+Fin
+a < 1
+a > 1
+a <= 1
+a >= 1
+a = 1
+a <> 1
+ab
+12a
+3.4.5
+#
+@
+abcdefghijk
