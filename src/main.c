@@ -2,6 +2,7 @@
 #include "lecture.h"
 #include "lexer.h"
 #include "liste.h"  
+#include "parser.h"
 
 /*
  * Rôle : lire le fichier source, analyser lexicalement chaque mot,
@@ -22,6 +23,8 @@ int main(int argc, char *argv[])
     int colonne_debut;
     TypeToken type;
     ListeTokens L;  /* AJOUT : déclaration de la liste */
+    int erreurs_lexicales = 0;
+    int erreurs_syntaxiques = 0;
 
     /* Ouvrir le fichier ou utiliser l'entrée standard. */
     if (argc > 1)
@@ -66,6 +69,7 @@ int main(int argc, char *argv[])
 
         if (type == T_ERREUR)
         {
+            erreurs_lexicales++;
             printf("\n--------------Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide--------------\n",
                    ligne_debut, colonne_debut, mot);
         }
@@ -80,6 +84,32 @@ int main(int argc, char *argv[])
     printf("\nListe des tokens :\n");
     afficher_liste(&L);
 
+    /* Lancer l'analyse syntaxique seulement si l'analyse lexicale est correcte. */
+    if (erreurs_lexicales == 0)
+    {
+        erreurs_syntaxiques = Analyse_syntaxe(&L);
+    }
+    printf("\n========== BILAN ==========\n");
+
+    printf("Exercice 1 : Lecture du fichier       OK\n");
+
+    if (erreurs_lexicales == 0)
+        printf("Exercice 2 : Analyse lexicale         OK\n");
+    else
+        printf("Exercice 2 : Analyse lexicale         %d erreur(s)\n",
+            erreurs_lexicales);
+
+    printf("Exercice 3 : Liste des tokens         OK\n");
+
+    if (erreurs_lexicales > 0)
+        printf("Exercice 4 : Analyse syntaxique       NON TESTEE (erreurs lexicales)\n");
+    else if (erreurs_syntaxiques == 0)
+        printf("Exercice 4 : Analyse syntaxique       OK (jusqu'a la question 6)\n");
+    else
+        printf("Exercice 4 : Analyse syntaxique       %d erreur(s)\n",
+            erreurs_syntaxiques);
+
+    printf("===========================\n");
     /* AJOUT : libérer la mémoire occupée par la liste. */
     liberer_liste(&L);
 

@@ -47,4 +47,6 @@ void programme();
 
 void afficher_erreur(int ligne, const char *message);
 
+int Analyse_syntaxe(ListeTokens *L);
+
 #endif
