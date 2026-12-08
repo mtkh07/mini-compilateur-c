@@ -8,6 +8,17 @@ Token *courant = NULL;
 /* nombre derreurs en tant que variable globale pour quelle etre utilisé dans tout le code */
 int nombre_erreurs = 0;
 
+
+/* Affiche une erreur syntaxique avec le numéro de ligne.
+   Paramètres : ligne (numéro de ligne), message (description de l'erreur).
+   Retour : aucun. */
+void afficher_erreur(int ligne, const char *message)
+{
+    printf("Erreur syntaxique [ligne %d] : %s\n", ligne, message);
+    nombre_erreurs++;
+}
+
+
 /* Vérifie si le token courant correspond au token attendu.
    Paramètres : attendu (type recherché), message (message d'erreur).
    Retour : 1 si accepté, 0 sinon. */
@@ -19,10 +30,19 @@ int accepter(TypeToken attendu, const char *message)
         return 1;
     }
 
-    printf("%s\n", message);
-    nombre_erreurs++;
+    if (courant != NULL)
+    {
+        afficher_erreur(courant->ligne, message);
+    }
+    else
+    {
+        afficher_erreur(0, message);
+    }
+
     return 0;
 }
+
+
 /* Vérifie la syntaxe d'une déclaration.
    Paramètres : aucun (utilise le pointeur global courant).
    Retour : aucun. */
