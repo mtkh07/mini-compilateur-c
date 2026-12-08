@@ -126,7 +126,9 @@ void lecture()
     }
 }
 
-
+/* Vérifie la syntaxe d'une instruction Ecrire.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
 void ecriture()
 {
     if (courant == NULL)
