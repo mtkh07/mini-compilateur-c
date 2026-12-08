@@ -32,7 +32,16 @@ int accepter(TypeToken attendu, const char *message)
 
     if (courant != NULL)
     {
-        afficher_erreur(courant->ligne, message);
+        if (attendu == T_FINSI)
+        {
+            char texte[TAILLE_MAX + 100];
+            sprintf(texte, "'Finsi' attendu, trouve '%s'", courant->lexeme);
+            afficher_erreur(courant->ligne, texte);
+        }
+        else
+        {
+            afficher_erreur(courant->ligne, message);
+        }
     }
     else
     {
@@ -53,38 +62,38 @@ void declaration()
 
     if (courant == NULL)
     {
-        printf("Erreur : déclaration attendue\n");
+        afficher_erreur(courant->ligne, "declaration attendue");
         return;
     }
 
     ligne_debut = courant->ligne;
 
-    if (!accepter(T_VARIABLE, "Erreur : 'Variable' attendu"))
+    if (!accepter(T_VARIABLE, "'Variable' attendu"))
         return;
 
-    if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+    if (!accepter(T_IDENT, "identificateur attendu"))
         return;
 
-    if (!accepter(T_DEUX_POINTS, "Erreur : ':' attendu"))
+    if (!accepter(T_DEUX_POINTS, "':' attendu"))
         return;
 
-    if (!accepter(T_TYPE, "Erreur : type attendu"))
+    if (!accepter(T_TYPE, "type attendu"))
         return;
 
     if (courant == NULL)
     {
-        printf("Erreur : ';' attendu\n");
+        afficher_erreur(ligne_debut, "';' attendu");
         return;
     }
 
     ligne_fin = courant->ligne;
 
-    if (!accepter(T_PT_VIRGULE, "Erreur : ';' attendu"))
+    if (!accepter(T_PT_VIRGULE, "';' attendu"))
         return;
 
     if (ligne_debut != ligne_fin)
     {
-        printf("Erreur : une seule déclaration par ligne\n");
+        afficher_erreur(ligne_debut, "une seule declaration par ligne");
     }
 }
 
@@ -94,7 +103,7 @@ void declaration()
    Retour : aucun. */
 void declarations()
 {
-    if (!accepter(T_DECLARATION, "Erreur : 'Declaration' attendu"))
+    if (!accepter(T_DECLARATION, "'Declaration' attendu"))
     {
         return;
     }
@@ -114,39 +123,39 @@ void lecture()
 {
     if (courant == NULL)
     {
-        printf("Erreur : lecture attendue\n");
+        afficher_erreur(courant->ligne, "lecture attendue");
         return;
     }
 
     int ligne_debut = courant->ligne;
 
-    if (!accepter(T_LIRE, "Erreur : 'Lire' attendu"))
+    if (!accepter(T_LIRE, "'Lire' attendu"))
         return;
 
-    if (!accepter(T_PAR_OUV, "Erreur : parenthese ouvrante attendu"))
+    if (!accepter(T_PAR_OUV, "'(' attendu"))
         return;
 
 
-    if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+    if (!accepter(T_IDENT, "identificateur attendu"))
         return;
     
-    if(!accepter(T_PAR_FER,"Erreur : parenthese fermente attendu"))
+    if(!accepter(T_PAR_FER,"')' attendu"))
         return;
     
     if (courant == NULL)
     {
-        printf("Erreur : ';' attendue\n");
+        afficher_erreur(ligne_debut, "';' attendu");
         return;
     }
     int ligne_fin = courant->ligne;
 
-    if (!accepter(T_PT_VIRGULE, "Erreur : ';' attendu"))
+    if (!accepter(T_PT_VIRGULE, "';' attendu"))
         return;
     
 
     if (ligne_debut != ligne_fin)
     {
-        printf("Erreur : une seule instruction par ligne\n");
+        afficher_erreur(ligne_debut, "une seule instruction par ligne");
     }
 }
 
@@ -157,58 +166,58 @@ void ecriture()
 {
     if (courant == NULL)
     {
-        printf("Erreur : ecriture attendue\n");
+        afficher_erreur(courant->ligne, "ecriture attendue");
         return;
     }
 
     int ligne_debut = courant->ligne;
 
-    if (!accepter(T_ECRIRE, "Erreur : 'Ecrire' attendu"))
+    if (!accepter(T_ECRIRE, "'Ecrire' attendu"))
         return;
 
-    if (!accepter(T_PAR_OUV, "Erreur : parenthese ouvrante attendu"))
+    if (!accepter(T_PAR_OUV, "'(' attendu"))
         return;
     
     if (courant == NULL)
     {
-        printf("Erreur :identificateur ou chaîne attendu\n");
+        afficher_erreur(ligne_debut, "identificateur ou chaine attendu");
         return;
     }
 
     
     if (courant->type == T_IDENT)
     {
-        if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+        if (!accepter(T_IDENT, "identificateur attendu"))
             return;
     }
     else if (courant->type == T_CHAINE)
     {
-        if (!accepter(T_CHAINE, "Erreur : chaîne attendue"))
+        if (!accepter(T_CHAINE, "chaine attendue"))
             return;
     }
     else
     {
-        printf("Erreur : identificateur ou chaîne attendu\n");
+        afficher_erreur(courant->ligne, "identificateur ou chaine attendu");
         return;
     }
     
-    if(!accepter(T_PAR_FER,"Erreur : parenthese fermente attendu"))
+    if(!accepter(T_PAR_FER,"')' attendu"))
         return;
     
     if (courant == NULL)
     {
-        printf("Erreur : ';' attendue\n");
+        afficher_erreur(ligne_debut, "';' attendu");
         return;
     }
     int ligne_fin = courant->ligne;
 
-    if (!accepter(T_PT_VIRGULE, "Erreur : ';' attendu"))
+    if (!accepter(T_PT_VIRGULE, "';' attendu"))
         return;
     
 
     if (ligne_debut != ligne_fin)
     {
-        printf("Erreur : une seule instruction par ligne\n");
+        afficher_erreur(ligne_debut, "une seule instruction par ligne");
     }
 }
 
@@ -220,13 +229,13 @@ void condition()
 {
     if (courant == NULL)
     {
-        printf("Erreur : opérande attendu\n");
+        afficher_erreur(courant->ligne, "operande attendu");
         return;
     }
 
     if (courant->type == T_IDENT)
     {
-        if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+        if (!accepter(T_IDENT, "identificateur attendu"))
             return;
     }
     else if (courant->type == T_NOMBRE)
@@ -236,22 +245,22 @@ void condition()
     }
     else
     {
-        printf("Erreur : identificateur ou nombre attendu\n");
+        afficher_erreur(courant->ligne, "identificateur ou nombre attendu");
         return;
     }
 
-    if (!accepter(T_OPREL, "Erreur : Operateur attendu"))
+    if (!accepter(T_OPREL, "operateur relationnel attendu"))
         return;
     
     if (courant == NULL)
     {
-        printf("Erreur : opérande attendu\n");
+        afficher_erreur(courant->ligne, "operande attendu");
         return;
     }
 
     if (courant->type == T_IDENT)
     {
-        if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+        if (!accepter(T_IDENT, "identificateur attendu"))
             return;
     }
     else if (courant->type == T_NOMBRE)
@@ -261,29 +270,29 @@ void condition()
     }
     else
     {
-        printf("Erreur : identificateur ou nombre attendu\n");
+        afficher_erreur(courant->ligne, "identificateur ou nombre attendu");
         return;
     }
 }
 
 void selection(){
-    if (!accepter(T_SI, "Erreur : 'SI' attendu"))
+    if (!accepter(T_SI, "'Si' attendu"))
         return;
-    if (!accepter(T_PAR_OUV, "Erreur : Parenthese ouvrante attendu"))
+    if (!accepter(T_PAR_OUV, "'(' attendu"))
         return;
     condition();
-    if (!accepter(T_PAR_FER, "Erreur : Parenthese fermante attendu"))
+    if (!accepter(T_PAR_FER, "')' attendu"))
         return;
-    if (!accepter(T_ALORS, "Erreur : 'Alors' attendu"))
+    if (!accepter(T_ALORS, "'Alors' attendu"))
         return;
     instructions();
     if (courant != NULL && courant->type == T_SINON)
     {
-        if (!accepter(T_SINON, "Erreur : 'SINON' attendu"))
+        if (!accepter(T_SINON, "'Sinon' attendu"))
             return;
         instructions();
     }
-    if (!accepter(T_FINSI, "Erreur : 'FINSI' attendu"))
+    if (!accepter(T_FINSI, "'Finsi' attendu"))
             return;
 }
 
@@ -302,7 +311,7 @@ void instruction(){
         selection();
     }else
     {
-        printf("Erreur:instruction attendu\n");
+        afficher_erreur(courant->ligne, "instruction attendue");
     }
 }
 
@@ -327,11 +336,11 @@ void instructions()
    Paramètres : aucun (utilise le pointeur global courant).
    Retour : aucun. */
 void programme(){
-    if (!accepter(T_DEBUT, "Erreur : 'Debut' attendu"))
+    if (!accepter(T_DEBUT, "'Debut' attendu"))
         return;
     declarations();
     instructions();
-    if (!accepter(T_FIN, "Erreur : 'Fin' attendu"))
+    if (!accepter(T_FIN, "'Fin' attendu"))
         return;
 }
 
@@ -356,7 +365,7 @@ int Analyse_syntaxe(ListeTokens *L)
     /* Vérifier qu'il ne reste aucun token après Fin */
     if (courant != NULL)
     {
-        printf("Erreur : tokens inattendus après 'Fin'\n");
+        afficher_erreur(courant->ligne, "tokens inattendus apres 'Fin'");
         nombre_erreurs++;
     }
 
