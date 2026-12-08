@@ -1,9 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "parser.h"
 #include "liste.h"
 
 /* Pointeur vers le token actuellement analysé */
 Token *courant = NULL;
+/* nombre derreurs en tant que variable globale pour quelle etre utilisé dans tout le code */
+int nombre_erreurs = 0;
 
 /* Vérifie si le token courant correspond au token attendu.
    Paramètres : attendu (type recherché), message (message d'erreur).
@@ -17,6 +20,7 @@ int accepter(TypeToken attendu, const char *message)
     }
 
     printf("%s\n", message);
+    nombre_erreurs++;
     return 0;
 }
 /* Vérifie la syntaxe d'une déclaration.
@@ -186,6 +190,158 @@ void ecriture()
     {
         printf("Erreur : une seule instruction par ligne\n");
     }
+}
+
+/* Vérifie la syntaxe d'une condition composée de deux opérandes
+   séparés par un opérateur relationnel.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void condition()
+{
+    if (courant == NULL)
+    {
+        printf("Erreur : opérande attendu\n");
+        return;
+    }
+
+    if (courant->type == T_IDENT)
+    {
+        if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+            return;
+    }
+    else if (courant->type == T_NOMBRE)
+    {
+        if (!accepter(T_NOMBRE, "Erreur : nombre attendu"))
+            return;
+    }
+    else
+    {
+        printf("Erreur : identificateur ou nombre attendu\n");
+        return;
+    }
+
+    if (!accepter(T_OPREL, "Erreur : Operateur attendu"))
+        return;
+    
+    if (courant == NULL)
+    {
+        printf("Erreur : opérande attendu\n");
+        return;
+    }
+
+    if (courant->type == T_IDENT)
+    {
+        if (!accepter(T_IDENT, "Erreur : identificateur attendu"))
+            return;
+    }
+    else if (courant->type == T_NOMBRE)
+    {
+        if (!accepter(T_NOMBRE, "Erreur : nombre attendu"))
+            return;
+    }
+    else
+    {
+        printf("Erreur : identificateur ou nombre attendu\n");
+        return;
+    }
+}
+
+void selection(){
+    if (!accepter(T_SI, "Erreur : 'SI' attendu"))
+        return;
+    if (!accepter(T_PAR_OUV, "Erreur : Parenthese ouvrante attendu"))
+        return;
+    condition();
+    if (!accepter(T_PAR_FER, "Erreur : Parenthese fermante attendu"))
+        return;
+    if (!accepter(T_ALORS, "Erreur : 'Alors' attendu"))
+        return;
+    instructions();
+    if (courant != NULL && courant->type == T_SINON)
+    {
+        if (!accepter(T_SINON, "Erreur : 'SINON' attendu"))
+            return;
+        instructions();
+    }
+    if (!accepter(T_FINSI, "Erreur : 'FINSI' attendu"))
+            return;
+}
+
+/* Analyse une instruction selon son type (Lire, Ecrire ou Si).
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void instruction(){
+    if (courant != NULL && courant->type == T_LIRE)
+    {
+        lecture();
+    }else if (courant != NULL && courant->type == T_ECRIRE)
+    {
+        ecriture();
+    }else if (courant != NULL && courant->type == T_SI)
+    {
+        selection();
+    }else
+    {
+        printf("Erreur:instruction attendu\n");
+    }
+}
+
+/* Analyse une ou plusieurs instructions successives.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void instructions()
+{
+    instruction();
+
+    while (courant != NULL &&
+           (courant->type == T_LIRE ||
+            courant->type == T_ECRIRE ||
+            courant->type == T_SI))
+    {
+        instruction();
+    }
+}
+
+
+/* Vérifie la structure générale du programme.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void programme(){
+    if (!accepter(T_DEBUT, "Erreur : 'Debut' attendu"))
+        return;
+    declarations();
+    instructions();
+    if (!accepter(T_FIN, "Erreur : 'Fin' attendu"))
+        return;
+}
+
+/* Lance l'analyse syntaxique du programme.
+   Paramètres : L (adresse de la liste des tokens).
+   Retour : nombre d'erreurs syntaxiques détectées. */
+int Analyse_syntaxe(ListeTokens *L)
+{
+    /* Réinitialiser le compteur d'erreurs */
+    nombre_erreurs = 0;
+
+    if (L == NULL)
+    {
+        return 0;
+    }
+
+    courant = L->tete;
+
+    /* Analyser la structure générale du programme */
+    programme();
+
+    /* Vérifier qu'il ne reste aucun token après Fin */
+    if (courant != NULL)
+    {
+        printf("Erreur : tokens inattendus après 'Fin'\n");
+        nombre_erreurs++;
+    }
+
+    /* Retourner le nombre d'erreurs détectées */
+    return nombre_erreurs;
 }
 
 

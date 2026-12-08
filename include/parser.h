@@ -28,4 +28,21 @@ void lecture();
    Retour : aucun. */
 void ecriture();
 
+/* Vérifie la syntaxe d'une condition composée de deux opérandes
+   séparés par un opérateur relationnel.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void condition();
+
+/* Analyse une instruction selon son type (Lire, Ecrire ou Si).
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void instruction();
+void instructions();
+
+/* Vérifie la structure générale du programme.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void programme();
+
 #endif
