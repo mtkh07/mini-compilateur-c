@@ -62,7 +62,7 @@ void declaration()
 
     if (courant == NULL)
     {
-        afficher_erreur(courant->ligne, "declaration attendue");
+        afficher_erreur(0, "declaration attendue");
         return;
     }
 
@@ -123,7 +123,7 @@ void lecture()
 {
     if (courant == NULL)
     {
-        afficher_erreur(courant->ligne, "lecture attendue");
+        afficher_erreur(0, "lecture attendue");
         return;
     }
 
@@ -166,7 +166,7 @@ void ecriture()
 {
     if (courant == NULL)
     {
-        afficher_erreur(courant->ligne, "ecriture attendue");
+        afficher_erreur(0, "ecriture attendue");
         return;
     }
 
@@ -229,7 +229,7 @@ void condition()
 {
     if (courant == NULL)
     {
-        afficher_erreur(courant->ligne, "operande attendu");
+        afficher_erreur(0, "operande attendu");
         return;
     }
 
