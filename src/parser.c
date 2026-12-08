@@ -240,7 +240,7 @@ void condition()
     }
     else if (courant->type == T_NOMBRE)
     {
-        if (!accepter(T_NOMBRE, "Erreur : nombre attendu"))
+        if (!accepter(T_NOMBRE, "nombre attendu"))
             return;
     }
     else
@@ -254,7 +254,7 @@ void condition()
     
     if (courant == NULL)
     {
-        afficher_erreur(courant->ligne, "operande attendu");
+        afficher_erreur(0, "operande attendu");
         return;
     }
 
@@ -311,7 +311,14 @@ void instruction(){
         selection();
     }else
     {
-        afficher_erreur(courant->ligne, "instruction attendue");
+        if (courant != NULL)
+        {
+            afficher_erreur(courant->ligne, "instruction attendue");
+        }
+        else
+        {
+            afficher_erreur(0, "instruction attendue");
+        }
     }
 }
 
@@ -366,7 +373,6 @@ int Analyse_syntaxe(ListeTokens *L)
     if (courant != NULL)
     {
         afficher_erreur(courant->ligne, "tokens inattendus apres 'Fin'");
-        nombre_erreurs++;
     }
 
     /* Retourner le nombre d'erreurs détectées */
