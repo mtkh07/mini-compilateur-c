@@ -66,7 +66,7 @@ int main(int argc, char *argv[])
 
         if (type == T_ERREUR)
         {
-            printf("Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide\n",
+            printf("\n--------------Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide--------------\n",
                    ligne_debut, colonne_debut, mot);
         }
         else
