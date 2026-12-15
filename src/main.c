@@ -1,16 +1,18 @@
+
 #include <stdio.h>
 #include "lecture.h"
 #include "lexer.h"
-#include "liste.h"  
+#include "liste.h"
 #include "parser.h"
 
 /*
- * Rôle : lire le fichier source, analyser lexicalement chaque mot,
- *        stocker les tokens dans une liste, puis afficher cette liste.
+ * Rôle : lancer l'analyse lexicale puis l'analyse syntaxique
+ *        du fichier source et afficher le bilan final.
  * Paramètres :
  *   argc : nombre d'arguments de la ligne de commande.
  *   argv : tableau contenant les arguments.
- * Retour : 0 si le programme se termine correctement, 1 en cas d'erreur.
+ * Retour : 0 si le traitement est terminé, 1 si le fichier
+ *          ne peut pas être ouvert.
  */
 int main(int argc, char *argv[])
 {
@@ -22,11 +24,11 @@ int main(int argc, char *argv[])
     int ligne_debut;
     int colonne_debut;
     TypeToken type;
-    ListeTokens L;  /* AJOUT : déclaration de la liste */
+    ListeTokens L;
     int erreurs_lexicales = 0;
     int erreurs_syntaxiques = 0;
 
-    /* Ouvrir le fichier ou utiliser l'entrée standard. */
+    /* Ouvrir le fichier source ou utiliser l'entrée standard. */
     if (argc > 1)
     {
         f = fopen(argv[1], "r");
@@ -42,9 +44,10 @@ int main(int argc, char *argv[])
         f = stdin;
     }
 
-    initialiser_liste(&L);  /* AJOUT : initialiser la liste vide */
+    /* Initialiser la liste qui recevra les tokens. */
+    initialiser_liste(&L);
 
-    /* Lire les mots jusqu'à la fin du fichier. */
+    /* Première étape : analyse lexicale. */
     while (1)
     {
         sauter_espaces(f, &num_ligne, &num_colonne);
@@ -58,9 +61,11 @@ int main(int argc, char *argv[])
         {
             break;
         }
-        else if (longueur == -2)
+
+        if (longueur == -2)
         {
-            printf("Erreur : mot trop long, ligne %d, colonne %d\n",
+            erreurs_lexicales++;
+            printf("Erreur lexicale [ligne %d, colonne %d] : mot trop long\n",
                    ligne_debut, colonne_debut);
             continue;
         }
@@ -70,49 +75,37 @@ int main(int argc, char *argv[])
         if (type == T_ERREUR)
         {
             erreurs_lexicales++;
-            printf("\n--------------Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide--------------\n",
+            printf("Erreur lexicale [ligne %d, colonne %d] : mot \"%s\" invalide\n",
                    ligne_debut, colonne_debut, mot);
         }
         else
         {
-            /* AJOUT : stocker le token dans la liste au lieu de l'afficher immédiatement. */
             inserer_fin(&L, type, mot, ligne_debut, colonne_debut);
         }
     }
 
-    /* AJOUT : afficher tous les tokens après la lecture complète du fichier. */
-    printf("\nListe des tokens :\n");
-    afficher_liste(&L);
+    /* Deuxième étape : analyse syntaxique.
+       Elle est lancée même si des erreurs lexicales ont été trouvées. */
+    erreurs_syntaxiques = Analyse_syntaxe(&L);
 
-    /* Lancer l'analyse syntaxique seulement si l'analyse lexicale est correcte. */
-    if (erreurs_lexicales == 0)
+    /* Afficher le bilan final. */
+    printf("\n");
+
+    if (erreurs_lexicales == 0 && erreurs_syntaxiques == 0)
     {
-        erreurs_syntaxiques = Analyse_syntaxe(&L);
+        printf("Programme correct.\n");
     }
-    printf("\n========== BILAN ==========\n");
-
-    printf("Exercice 1 : Lecture du fichier       OK\n");
-
-    if (erreurs_lexicales == 0)
-        printf("Exercice 2 : Analyse lexicale         OK\n");
     else
-        printf("Exercice 2 : Analyse lexicale         %d erreur(s)\n",
-            erreurs_lexicales);
+    {
+        printf("Analyse terminee : %d erreur(s) lexicale(s), "
+               "%d erreur(s) syntaxique(s).\n",
+               erreurs_lexicales, erreurs_syntaxiques);
+    }
 
-    printf("Exercice 3 : Liste des tokens         OK\n");
-
-    if (erreurs_lexicales > 0)
-        printf("Exercice 4 : Analyse syntaxique       NON TESTEE (erreurs lexicales)\n");
-    else if (erreurs_syntaxiques == 0)
-        printf("Exercice 4 : Analyse syntaxique       OK (jusqu'a la question 6)\n");
-    else
-        printf("Exercice 4 : Analyse syntaxique       %d erreur(s)\n",
-            erreurs_syntaxiques);
-
-    printf("===========================\n");
-    /* AJOUT : libérer la mémoire occupée par la liste. */
+    /* Libérer la mémoire utilisée par la liste. */
     liberer_liste(&L);
 
+    /* Fermer le fichier uniquement s'il a été ouvert. */
     if (f != stdin)
     {
         fclose(f);

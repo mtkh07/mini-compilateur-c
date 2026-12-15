@@ -1,0 +1,7 @@
+Debut
+Declaration
+Variable a : entier
+Lire ( a )
+Ecrire ( a ) ;
+Si ( a > ) Alors
+Fin

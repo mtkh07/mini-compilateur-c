@@ -296,32 +296,38 @@ void selection(){
             return;
 }
 
-/* Analyse une instruction selon son type (Lire, Ecrire ou Si).
+/* Analyse une instruction et reprend après une erreur.
    Paramètres : aucun (utilise le pointeur global courant).
    Retour : aucun. */
-void instruction(){
+void instruction()
+{
+    int erreurs_avant = nombre_erreurs;
+
     if (courant != NULL && courant->type == T_LIRE)
     {
         lecture();
-    }else if (courant != NULL && courant->type == T_ECRIRE)
+    }
+    else if (courant != NULL && courant->type == T_ECRIRE)
     {
         ecriture();
-    }else if (courant != NULL && courant->type == T_SI)
+    }
+    else if (courant != NULL && courant->type == T_SI)
     {
         selection();
-    }else
+    }
+    else
     {
         if (courant != NULL)
-        {
             afficher_erreur(courant->ligne, "instruction attendue");
-        }
         else
-        {
             afficher_erreur(0, "instruction attendue");
-        }
+    }
+
+    if (nombre_erreurs > erreurs_avant)
+    {
+        reprendre_apres_erreur();
     }
 }
-
 /* Analyse une ou plusieurs instructions successives.
    Paramètres : aucun (utilise le pointeur global courant).
    Retour : aucun. */
@@ -379,6 +385,26 @@ int Analyse_syntaxe(ListeTokens *L)
     return nombre_erreurs;
 }
 
+/* Reprend l'analyse après une erreur syntaxique.
+   Paramètres : aucun (utilise le pointeur global courant).
+   Retour : aucun. */
+void reprendre_apres_erreur()
+{
+    while (courant != NULL &&
+           courant->type != T_PT_VIRGULE &&
+           courant->type != T_LIRE &&
+           courant->type != T_ECRIRE &&
+           courant->type != T_SI)
+    {
+        courant = courant->suivant;
+    }
+
+    /* Si on trouve un point-virgule, on le dépasse. */
+    if (courant != NULL && courant->type == T_PT_VIRGULE)
+    {
+        courant = courant->suivant;
+    }
+}
 
 
 

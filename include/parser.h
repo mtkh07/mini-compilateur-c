@@ -49,4 +49,5 @@ void afficher_erreur(int ligne, const char *message);
 
 int Analyse_syntaxe(ListeTokens *L);
 
+void reprendre_apres_erreur(void);
 #endif
