@@ -1,0 +1,8 @@
+Debut
+Declaration
+Variable a : entier ;
+Variable b : reel ;
+Lire ( a ) ;
+Ecrire ( "Bonjour" ) ;
+Ecrire ( b ) ;
+Fin

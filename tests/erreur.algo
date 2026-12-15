@@ -1,0 +1,7 @@
+Debut
+Declaration
+Variable a : entier ;
+Lirehhh ( a ) ;
+# 
+Ecrire ( a ) ;
+Fin
