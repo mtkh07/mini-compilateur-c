@@ -3,4 +3,5 @@ Declaration
 Variable a : entier ;
 Lire ( a ) ;
 Ecrire ( a ) ;
+/*blablabla*/
 Fin

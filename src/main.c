@@ -84,6 +84,7 @@ int main(int argc, char *argv[])
         }
     }
 
+    afficher_liste(&L);
     /* Deuxième étape : analyse syntaxique.
        Elle est lancée même si des erreurs lexicales ont été trouvées. */
     erreurs_syntaxiques = Analyse_syntaxe(&L);

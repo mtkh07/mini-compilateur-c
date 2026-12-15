@@ -1,7 +1,7 @@
 Debut
 Declaration
 Variable a : entier ;
-Lirehhh ( a ) ;
-# 
+Lire ( a ) ;
+/*blablabla*/
 Ecrire ( a ) ;
 Fin

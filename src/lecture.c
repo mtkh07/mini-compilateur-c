@@ -113,7 +113,40 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
             }
 
             break;  // L'opérateur est terminé : on arrête la lecture.
+        }else if (c == '/')
+        {
+            if (i>0)
+            {
+                ungetc(c,f);
+                break;
+            }
+            suivant = fgetc(f);
+            if (suivant == '*')
+            {
+                int prec = 0;
+                avancer_position('/',ligne,colonne);
+                avancer_position('*',ligne,colonne);
+                /* Lire jusqu'à la fin du commentaire ou du fichier. */
+                while ((c = fgetc(f)) != EOF)
+                {
+                    avancer_position(c, ligne, colonne);
+
+                    if (prec == '*' && c == '/')
+                        break;
+
+                    prec = c;
+                }
+
+                /* Si le commentaire est terminé, reprendre la lecture. */
+                if (c != EOF)
+                    continue;
+                /* Si le fichier se termine, arrêter sans erreur. */
+                break;
+            }
+            
+            
         }
+        
 
         else
         {
