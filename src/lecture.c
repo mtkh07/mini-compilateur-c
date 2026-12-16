@@ -55,6 +55,36 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
 
     while ((c = fgetc(f)) != EOF)
     {
+                /* Lire une chaîne de caractères sans interpréter les commentaires. */
+        if (c == '"')
+        {
+            if (i < TAILLE_MAX)
+                mot[i++] = (char)c;
+            else
+                depassement = 1;
+
+            avancer_position(c, ligne, colonne);
+
+            while ((c = fgetc(f)) != EOF)
+            {
+                avancer_position(c, ligne, colonne);
+
+                /* Une chaîne ne peut pas continuer sur une autre ligne. */
+                if (c == '\n')
+                    break;
+
+                if (i < TAILLE_MAX)
+                    mot[i++] = (char)c;
+                else
+                    depassement = 1;
+
+                /* Le guillemet fermant termine la chaîne. */
+                if (c == '"')
+                    break;
+            }
+
+            break;
+        }
         /* Un espace termine le mot. */
         if (c == ' ' || c == '\t' || c == '\n')
         {
