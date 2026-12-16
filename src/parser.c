@@ -8,7 +8,7 @@ Token *courant = NULL;
 /* nombre derreurs en tant que variable globale pour quelle etre utilisé dans tout le code */
 int nombre_erreurs = 0;
 /*stocker les variables déclarées dans le programme*/
-int table_symboles[52] = {0};
+int table_symboles[52] = {0}; /*initialiser à zero*/
 
 /* Affiche une erreur syntaxique avec le numéro de ligne.
    Paramètres : ligne (numéro de ligne), message (description de l'erreur).
@@ -71,9 +71,22 @@ void declaration()
 
     if (!accepter(T_VARIABLE, "'Variable' attendu"))
         return;
+    
+    char lettre = courant->lexeme[0];
+    int indice;
 
-    if (!accepter(T_IDENT, "identificateur attendu"))
+    if (!accepter(T_IDENT, "identificateur attendu")){
         return;
+    }else
+    {
+        indice=indexer(lettre);
+        if(table_symboles[indice]==1){
+            afficher_erreur(ligne_debut, "double declaration detectée");
+        }else{
+            table_symboles[indice] = 1;
+        }
+    }
+    
 
     if (!accepter(T_DEUX_POINTS, "':' attendu"))
         return;
@@ -137,8 +150,16 @@ void lecture()
         return;
 
 
+    char lettre = courant->lexeme[0];
+    int indice = indexer(lettre);
+
     if (!accepter(T_IDENT, "identificateur attendu"))
         return;
+
+    if (table_symboles[indice] == 0)
+    {
+        afficher_erreur(ligne_debut, "variable utilisee mais non declaree");
+    }
     
     if(!accepter(T_PAR_FER,"')' attendu"))
         return;
@@ -188,8 +209,16 @@ void ecriture()
     
     if (courant->type == T_IDENT)
     {
+        char lettre = courant->lexeme[0];
+        int indice = indexer(lettre);
+
         if (!accepter(T_IDENT, "identificateur attendu"))
             return;
+
+        if (table_symboles[indice] == 0)
+        {
+            afficher_erreur(ligne_debut, "variable utilisee mais non declaree");
+}
     }
     else if (courant->type == T_CHAINE)
     {
