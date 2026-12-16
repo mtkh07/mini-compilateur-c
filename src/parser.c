@@ -7,7 +7,8 @@
 Token *courant = NULL;
 /* nombre derreurs en tant que variable globale pour quelle etre utilisé dans tout le code */
 int nombre_erreurs = 0;
-
+/*stocker les variables déclarées dans le programme*/
+int table_symboles[52] = {0};
 
 /* Affiche une erreur syntaxique avec le numéro de ligne.
    Paramètres : ligne (numéro de ligne), message (description de l'erreur).
@@ -407,5 +408,29 @@ void reprendre_apres_erreur()
 }
 
 
+/*
+ * Rôle : calculer l'indice d'une lettre dans la table des symboles de 52 cases.
+ * Paramètre :
+ *     lettre : caractère à convertir en indice.
+ * Valeur de retour :
+ *     Un indice entre 0 et 51 si le caractère est une lettre,
+ *     ou -1 si le caractère n'est pas une lettre.
+ */
+int indexer(char lettre){
+    int index;
+    if (lettre>='A' && lettre <= 'Z')
+    {
+        index = lettre - 'A' + 26;
+    }else if (lettre>='a' && lettre <= 'z')
+    {
+        index = lettre - 'a';
+    }else
+    {
+        return -1;
+    }
+    
+
+    return index;
+}
 
 

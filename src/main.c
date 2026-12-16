@@ -56,6 +56,8 @@ int main(int argc, char *argv[])
         colonne_debut = num_colonne;
 
         longueur = lire_mot(f, mot, &num_ligne, &num_colonne);
+        if (longueur == 0)
+            continue;
 
         if (longueur == -1)
         {
@@ -84,7 +86,6 @@ int main(int argc, char *argv[])
         }
     }
 
-    afficher_liste(&L);
     /* Deuxième étape : analyse syntaxique.
        Elle est lancée même si des erreurs lexicales ont été trouvées. */
     erreurs_syntaxiques = Analyse_syntaxe(&L);
@@ -102,7 +103,6 @@ int main(int argc, char *argv[])
                "%d erreur(s) syntaxique(s).\n",
                erreurs_lexicales, erreurs_syntaxiques);
     }
-
     /* Libérer la mémoire utilisée par la liste. */
     liberer_liste(&L);
 

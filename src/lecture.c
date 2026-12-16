@@ -167,10 +167,11 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
                     prec = c;
                 }
 
-                /* Si le commentaire est terminé, reprendre la lecture. */
+                /* Si le commentaire est terminé, retourner dans main(). */
                 if (c != EOF)
-                    continue;
-                /* Si le fichier se termine, arrêter sans erreur. */
+                    return 0;
+
+                /* Si le fichier se termine avant la fin du commentaire, sortir de la boucle. */
                 break;
             }
             
