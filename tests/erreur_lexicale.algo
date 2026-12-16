@@ -1,0 +1,11 @@
+Debut
+Declaration
+Variable a : entier ;
+Lire ( a ) ;
+#
+@
+Lire ( ab ) ;
+Lire ( 3.4.5 ) ;
+Lire ( 12a ) ;
+Ecrire ( "chaine non fermee ) ;
+Fin

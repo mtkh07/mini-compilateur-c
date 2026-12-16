@@ -1,5 +1,5 @@
 Debut
 Declaration
 Variable a : entier ;
-Lire ( a )
+Lire ( b ) ;
 Fin

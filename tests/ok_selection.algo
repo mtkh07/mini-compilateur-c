@@ -1,0 +1,12 @@
+Debut
+Declaration
+Variable a : entier ;
+Variable b : reel ;
+Lire ( a ) ;
+Si ( a > 0 ) Alors
+Ecrire ( "a est positif" ) ;
+Sinon
+Ecrire ( "a est negatif ou nul" ) ;
+Finsi
+Lire ( b ) ;
+Fin

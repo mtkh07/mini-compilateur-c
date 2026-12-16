@@ -2,7 +2,10 @@ Debut
 Declaration
 Variable a : entier ;
 Variable b : reel ;
+Variable c : caractere ;
 Lire ( a ) ;
-Ecrire ( "Bonjour" ) ;
+Lire ( b ) ;
+Ecrire ( a ) ;
 Ecrire ( b ) ;
+Ecrire ( c ) ;
 Fin

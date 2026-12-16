@@ -1,0 +1,9 @@
+Debut
+/* Test des commentaires sur plusieurs lignes
+   Le contenu de ce commentaire doit être ignoré */
+Declaration
+Variable a : entier ;
+Variable b : reel ;
+Lire ( a ) ;
+Ecrire ( b ) ;
+Fin

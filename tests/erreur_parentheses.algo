@@ -1,6 +1,6 @@
 Debut
 Declaration
 Variable a : entier ;
-Variable a : reel ;
-Lire ( a ) ;
+Lire ( a ;
+Ecrire ( a ) ;
 Fin

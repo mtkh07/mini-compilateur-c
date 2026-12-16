@@ -1,7 +1,6 @@
 Debut
 Declaration
 Variable a : entier ;
+Variable a : reel ;
 Lire ( a ) ;
-Ecrire ("/*abcd");
-/*blablabla*/
 Fin
