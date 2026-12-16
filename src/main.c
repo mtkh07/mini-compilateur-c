@@ -17,7 +17,7 @@
 int main(int argc, char *argv[])
 {
     FILE *f;
-    char mot[TAILLE_MAX + 2];
+    char mot[TAILLE_MAX + 3];
     int longueur;
     int num_ligne = 1;
     int num_colonne = 1;
@@ -48,6 +48,7 @@ int main(int argc, char *argv[])
     initialiser_liste(&L);
 
     /* Première étape : analyse lexicale. */
+    printf("\n------------------ERREURS LEXICALES-----------------------\n");
     while (1)
     {
         sauter_espaces(f, &num_ligne, &num_colonne);
@@ -71,6 +72,13 @@ int main(int argc, char *argv[])
                    ligne_debut, colonne_debut);
             continue;
         }
+        if (longueur == -3)
+        {
+            erreurs_lexicales++;
+            printf("Erreur lexicale [ligne %d, colonne %d] : chaine non fermee\n",
+                ligne_debut, colonne_debut);
+            continue;
+        }
 
         type = Analyser_lex(mot);
 
@@ -88,6 +96,7 @@ int main(int argc, char *argv[])
 
     /* Deuxième étape : analyse syntaxique.
        Elle est lancée même si des erreurs lexicales ont été trouvées. */
+    printf("\n------------------ERREURS SYNTAXIQUES-----------------------\n");
     erreurs_syntaxiques = Analyse_syntaxe(&L);
 
     /* Afficher le bilan final. */
@@ -99,9 +108,11 @@ int main(int argc, char *argv[])
     }
     else
     {
+        printf("\n------------------BILAN FINAL-----------------------\n");
         printf("Analyse terminee : %d erreur(s) lexicale(s), "
                "%d erreur(s) syntaxique(s).\n",
                erreurs_lexicales, erreurs_syntaxiques);
+        printf("\n");
     }
     /* Libérer la mémoire utilisée par la liste. */
     liberer_liste(&L);

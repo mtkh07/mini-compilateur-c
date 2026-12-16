@@ -52,13 +52,14 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
     int c;
     int suivant;
     int i = 0, depassement = 0;
+    int chaine_fermee = 0;
 
     while ((c = fgetc(f)) != EOF)
     {
                 /* Lire une chaîne de caractères sans interpréter les commentaires. */
         if (c == '"')
         {
-            if (i < TAILLE_MAX)
+            if (i < TAILLE_MAX + 2)
                 mot[i++] = (char)c;
             else
                 depassement = 1;
@@ -73,14 +74,16 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
                 if (c == '\n')
                     break;
 
-                if (i < TAILLE_MAX)
+                if (i < TAILLE_MAX + 2)
                     mot[i++] = (char)c;
                 else
                     depassement = 1;
 
                 /* Le guillemet fermant termine la chaîne. */
-                if (c == '"')
+                if (c == '"'){
+                    chaine_fermee=1;
                     break;
+                }
             }
 
             break;
@@ -182,7 +185,7 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
         else
         {
             /* On conserve au maximum 10 caractères. */
-            if (i < TAILLE_MAX+1)
+            if (i < TAILLE_MAX + 2)
             {
                 mot[i] = (char)c;
                 i++;
@@ -194,6 +197,10 @@ int lire_mot(FILE *f, char mot[], int *ligne, int *colonne)
 
             avancer_position(c, ligne, colonne);
         }
+    }
+    if (mot[0] == '"' && chaine_fermee == 0)
+    {
+        return -3;    /*chaine non fermee*/
     }
 
     mot[i] = '\0';

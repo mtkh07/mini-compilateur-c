@@ -7,7 +7,7 @@
 /* Représente un token dans la liste chaînée. */
 typedef struct Token {
     TypeToken type;
-    char lexeme[TAILLE_MAX + 1]; /* texte du mot */
+    char lexeme[TAILLE_MAX + 2]; /* texte du mot */
     int ligne;
     int colonne;
     struct Token *suivant;

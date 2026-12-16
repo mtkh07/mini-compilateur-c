@@ -4,7 +4,6 @@
 #include <stdio.h>
 
 #define TAILLE_MAX 10
-
 /* Lit un mot ou un séparateur.
    Retour : longueur du mot, -1 en fin de fichier, -2 si mot trop long. */
 int lire_mot(FILE *f, char mot[], int *ligne, int *colonne);

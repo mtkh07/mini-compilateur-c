@@ -81,7 +81,7 @@ void declaration()
     {
         indice=indexer(lettre);
         if(table_symboles[indice]==1){
-            afficher_erreur(ligne_debut, "double declaration detectée");
+            afficher_erreur(ligne_debut, "double declaration detectee");
         }else{
             table_symboles[indice] = 1;
         }
@@ -424,7 +424,8 @@ void reprendre_apres_erreur()
            courant->type != T_PT_VIRGULE &&
            courant->type != T_LIRE &&
            courant->type != T_ECRIRE &&
-           courant->type != T_SI)
+           courant->type != T_SI &&
+            courant->type != T_FIN)
     {
         courant = courant->suivant;
     }
