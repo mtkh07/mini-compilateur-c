@@ -98,17 +98,16 @@ Il faut notamment :
 
 - Allouer dynamiquement la mémoire nécessaire aux éléments de la liste.
 - Libérer la mémoire avec la fonction `liberer_liste()`.
-- Vérifier l'absence de fuite mémoire avec Valgrind.
 
 ## Suivi du développement
 
-- [ ] Exercice 1 : Lecture du fichier source
-- [ ] Exercice 2 : Analyse lexicale
-- [ ] Exercice 3 : Liste chaînée des tokens
-- [ ] Exercice 4 : Analyse syntaxique
-- [ ] Exercice 5 : Étude de complexité
-- [ ] Tests et validation
-- [ ] Documentation et compte rendu final
+- [x] Exercice 1 : Lecture du fichier source
+- [x] Exercice 2 : Analyse lexicale
+- [x] Exercice 3 : Liste chaînée des tokens
+- [x] Exercice 4 : Analyse syntaxique
+- [x] Exercice 5 : Étude de complexité
+- [x] Tests et validation
+- [x] Documentation et compte rendu final
 
 ## Auteur
 

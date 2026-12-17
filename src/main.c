@@ -4,6 +4,7 @@
 #include "lexer.h"
 #include "liste.h"
 #include "parser.h"
+#include <time.h>
 
 /*
  * Rôle : lancer l'analyse lexicale puis l'analyse syntaxique
@@ -27,6 +28,8 @@ int main(int argc, char *argv[])
     ListeTokens L;
     int erreurs_lexicales = 0;
     int erreurs_syntaxiques = 0;
+    clock_t debut, fin;
+    double temps;
 
     /* Ouvrir le fichier source ou utiliser l'entrée standard. */
     if (argc > 1)
@@ -46,7 +49,7 @@ int main(int argc, char *argv[])
 
     /* Initialiser la liste qui recevra les tokens. */
     initialiser_liste(&L);
-
+    debut = clock();
     /* Première étape : analyse lexicale. */
     printf("\n------------------ERREURS LEXICALES-----------------------\n");
     while (1)
@@ -98,16 +101,19 @@ int main(int argc, char *argv[])
        Elle est lancée même si des erreurs lexicales ont été trouvées. */
     printf("\n------------------ERREURS SYNTAXIQUES-----------------------\n");
     erreurs_syntaxiques = Analyse_syntaxe(&L);
-
+    fin = clock();
+    temps = (double)(fin - debut) / CLOCKS_PER_SEC;
     /* Afficher le bilan final. */
     printf("\n");
 
     if (erreurs_lexicales == 0 && erreurs_syntaxiques == 0)
     {
+        printf("Temps d'execution : %f secondes\n", temps);
         printf("Programme correct.\n");
     }
     else
     {
+        printf("Temps d'execution : %f secondes\n", temps);
         printf("\n------------------BILAN FINAL-----------------------\n");
         printf("Analyse terminee : %d erreur(s) lexicale(s), "
                "%d erreur(s) syntaxique(s).\n",
